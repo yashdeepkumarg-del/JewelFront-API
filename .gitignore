@@ -1,0 +1,17 @@
+# .NET build output
+bin/
+obj/
+*.user
+*.suo
+*.cache
+.vs/
+
+# Local / production secret overrides
+appsettings.Production.json
+*.env
+.env.*
+
+# Logs / OS
+*.log
+.DS_Store
+Thumbs.db
