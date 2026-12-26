@@ -19,12 +19,14 @@ Never commit real secrets. Configure these on your host (IIS / Docker / Railway 
 
 | Variable | Example / Notes |
 | :--- | :--- |
-| `ConnectionStrings__JewelDb` | SQL Server 2022 / Azure SQL connection string |
+| `DATABASE_URL` | **Render PostgreSQL** Internal/External URL (`postgresql://...`) — auto-detected! |
+| `ConnectionStrings__JewelDb` | Optional alternative for SQL Server 2022 or standard Npgsql connection string |
+| `Database__Provider` | Optional override: `PostgreSql` or `SqlServer` (auto-detected from URL/conn string) |
 | `Jwt__SigningKey` | Strong random secret (≥ 32 bytes) |
 | `Jwt__Issuer` | `JewelFront.Api` (optional override) |
 | `Jwt__Audience` | `JewelFront.Clients` (optional override) |
-| `Cors__AllowedOrigins__0` | Your live frontend origin (e.g. `https://your-app.vercel.app`) |
-| `Database__SeedOnStartup` | `true` only on first launch if seeding dev roles/sample data, then `false` |
+| `Cors__AllowedOrigins__0` | Your live frontend origin (e.g. `https://jewelfront.vercel.app`) |
+| `Database__SeedOnStartup` | `true` on first launch to auto-create tables & seed roles/sample data, then `false` |
 
 ## Docker Build & Run
 

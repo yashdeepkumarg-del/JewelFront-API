@@ -118,7 +118,7 @@ if (app.Configuration.GetValue("Database:SeedOnStartup", false))
     }
     catch (Exception ex)
     {
-        logger.LogWarning(ex, "Database initialization skipped or failed. Verify SQL Server 2022 connection string.");
+        logger.LogWarning(ex, "Database initialization skipped or failed. Verify database connection string.");
     }
 }
 

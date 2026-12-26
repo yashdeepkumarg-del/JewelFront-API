@@ -60,7 +60,8 @@ public class JewelDbContext : DbContext, IJewelDbContext
         {
             entity.HasIndex(p => p.RfidEpc).IsUnique();
             entity.HasIndex(p => p.TagCode).IsUnique();
-            entity.HasIndex(p => p.HuidCode).IsUnique().HasFilter("[HuidCode] IS NOT NULL");
+            var huidFilter = Database.IsNpgsql() ? "\"HuidCode\" IS NOT NULL" : "[HuidCode] IS NOT NULL";
+            entity.HasIndex(p => p.HuidCode).IsUnique().HasFilter(huidFilter);
             entity.Property(p => p.RfidEpc).HasMaxLength(64).IsRequired();
             entity.Property(p => p.TagCode).HasMaxLength(40).IsRequired();
             entity.Property(p => p.HuidCode).HasMaxLength(16);
